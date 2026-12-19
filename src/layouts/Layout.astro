@@ -1,31 +1,66 @@
 ---
 import Navbar from './Navbar.astro';
-const { title, description = "Ecosistema empresarial de soluciones corporativas - CTDO GROUP" } = Astro.props;
+const {
+  title,
+  description = "CTDO Group: holding colombiano de consultoría y negocios. Consolidación y sostenibilidad empresarial, comercio nacional e internacional y servicios industriales, con 22 años de trayectoria.",
+} = Astro.props;
+const year = new Date().getFullYear();
 ---
 
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
-    <title>{title} | CTDO GROUP</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-      body { font-family: 'Inter', sans-serif; }
-    </style>
+    <meta property="og:title" content={`${title} | CTDO Group`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/logo-ctdo-group.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title} | CTDO Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-corporativo-fondoClaro text-corporativo-textoOscuro min-h-screen flex flex-col justify-between antialiased">
+  <body class="bg-white text-corporativo-textoOscuro min-h-screen flex flex-col antialiased">
     <Navbar />
     <main class="flex-grow">
       <slot />
     </main>
-    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center text-sm">
-      <p>&copy; {new Date().getFullYear()} CTDO GROUP. Todos los derechos reservados.</p>
-      <p class="text-xs text-slate-500 mt-2">Transformación Digital e Infraestructura impulsada por <span class="text-brand-desarrollo font-medium">CTDO Desarrollo Web & IT</span></p>
+
+    <footer class="bg-corporativo-fondoGris border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <img src="/logo-ctdo-group.png" alt="CTDO Group" class="h-8 w-auto" width="166" height="32" />
+          <p class="mt-4 text-sm text-corporativo-textoMutado max-w-sm leading-relaxed">
+            Holding colombiano de consultoría y negocios. Desde Cali para Colombia, Latinoamérica y Estados Unidos.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-ctdo">El grupo</p>
+          <ul class="mt-4 space-y-2 text-sm text-corporativo-textoMutado">
+            <li><a href="/#grupo" class="hover:text-brand-ctdo">Quiénes somos</a></li>
+            <li><a href="/#areas" class="hover:text-brand-ctdo">Áreas de negocio</a></li>
+            <li><a href="/#marcas" class="hover:text-brand-ctdo">Marcas</a></li>
+            <li><a href="/#aliados" class="hover:text-brand-ctdo">Aliados</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-ctdo">Contacto</p>
+          <ul class="mt-4 space-y-2 text-sm text-corporativo-textoMutado">
+            <li><a href="mailto:gerencia@colombiatodo.com" class="hover:text-brand-ctdo">gerencia@colombiatodo.com</a></li>
+            <li>Cali, Valle del Cauca, Colombia</li>
+            <li><a href="/#contacto" class="hover:text-brand-ctdo">Escríbanos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row gap-2 justify-between text-xs text-slate-500">
+          <p>&copy; {year} CTDO GROUP S.A.S. · NIT 805.029.525-1 · Todos los derechos reservados.</p>
+          <p>Antes Colombiatodo C.I. S.A.S. · 22 años construyendo empresa</p>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
