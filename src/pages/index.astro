@@ -12,7 +12,7 @@ const lineas = [
   {
     letra: 'C',
     color: '#4EA3FF',
-    titulo: 'Consolidación y Desarrollo Empresarial',
+    titulo: 'Consolidación y Sostenibilidad Empresarial',
     texto: 'Identificamos la restricción que frena su empresa y la convertimos en un plan con metas medibles: productividad, sostenibilidad, talento y rentabilidad.',
     items: ['ACTIVA', 'STGreenly', 'People', 'MásRentable'],
   },
@@ -21,7 +21,7 @@ const lineas = [
     color: '#F7931E',
     titulo: 'Comercio Nacional e Internacional B2B / B2C',
     texto: 'Conectamos productos colombianos con compradores en Colombia y el exterior, en canales físicos y electrónicos.',
-    items: ['Colombiatodo', 'Commodities', 'ALCARRITO'],
+    items: ['Colombiatodo', 'Commodities'],
   },
   {
     letra: 'D',
@@ -44,9 +44,8 @@ const marcas = [
   { id: 'stgreenly', nombre: 'STGreenly', linea: 'C', color: '#4EA3FF', etiqueta: 'Sostenibilidad', texto: 'Gestión ambiental, cumplimiento normativo y sostenibilidad estratégica para empresas.', url: 'https://www.stgreenly.com', dominio: 'stgreenly.com' },
   { id: 'people', nombre: 'People', linea: 'C', color: '#4EA3FF', etiqueta: 'Talento', texto: 'Desarrollo del talento y los equipos de trabajo. Incluye Hellonian, coaching de inglés de negocios con inteligencia artificial.', url: 'https://www.hellonian.com', dominio: 'hellonian.com' },
   { id: 'masrentable', nombre: 'MásRentable', linea: 'C', color: '#4EA3FF', etiqueta: 'Rentabilidad', texto: 'Programa para fortalecer la rentabilidad de micro y pequeñas empresas.', url: 'https://www.masrentable.co', dominio: 'masrentable.co' },
-  { id: 'colombiatodo', nombre: 'Colombiatodo', linea: 'T', color: '#F7931E', etiqueta: 'Venta online B2B y B2C', texto: 'Productos colombianos para empresas y consumidores, con más de 20 años de trayectoria.', url: 'https://www.colombiatodo.com', dominio: 'colombiatodo.com' },
+  { id: 'colombiatodo', nombre: 'Colombiatodo', linea: 'T', color: '#F7931E', etiqueta: 'Marketplace B2B y B2C', texto: 'Nuestro marketplace: productos colombianos para empresas y consumidores, con más de 20 años de trayectoria.', url: 'https://www.colombiatodo.com', dominio: 'colombiatodo.com' },
   { id: 'commodities', nombre: 'Commodities', linea: 'T', color: '#F7931E', etiqueta: 'Materias primas', texto: 'Intermediación y suministro de materias primas para compradores corporativos en Colombia y el exterior.' },
-  { id: 'alcarrito', nombre: 'ALCARRITO', linea: 'T', color: '#F7931E', etiqueta: 'E-commerce', texto: 'Canal de comercio electrónico del grupo.' },
 ].map((m) => ({ ...m, logo: buscarImagen('marcas', m.id) }));
 
 const aliados = [
@@ -68,19 +67,33 @@ const clientes = listarImagenes('clientes').map((c) => ({ ...c, nombre: nombresC
 // Rafael Solarte aparece aparte, en la sección de liderazgo.
 // Agregue el cargo de cada persona en "cargo" cuando lo tenga definido.
 const equipo = [
-  { id: 'vivian-rodriguez', nombre: 'Vivian Rodríguez', cargo: '' },
-  { id: 'juan-alejandro-solarte', nombre: 'Juan Alejandro Solarte', cargo: '' },
-  { id: 'paola-zapata', nombre: 'Paola Zapata', cargo: '' },
-  { id: 'sebastian-toro', nombre: 'Sebastián Toro', cargo: '' },
+  { id: 'vivian-rodriguez', nombre: 'Vivian Rodríguez', cargo: 'Directora de Consolidación y Sostenibilidad Empresarial' },
+  { id: 'juan-alejandro-solarte', nombre: 'Alejandro Solarte', cargo: 'Desarrollo Web y Plataformas' },
+  { id: 'paola-zapata', nombre: 'Paola Zapata', cargo: 'Líder E-commerce' },
+  { id: 'sebastian-toro', nombre: 'Sebastián Toro', cargo: 'Desarrollo Web y Plataformas' },
 ].map((p) => ({ ...p, foto: buscarImagen('equipo', p.id) })).filter((p) => p.foto);
 const fotoInicio = buscarImagen('fotos', 'inicio');
 const fotoEquipo = buscarImagen('fotos', 'equipo');
 const fotoGerente = buscarImagen('fotos', 'rafael-solarte');
 
 const hitos = [
-  { año: '2004', texto: 'Nace COLOMBIATODO C.I. en Cali.' },
-  { año: '2012', texto: 'Se convierte en sociedad por acciones simplificada.' },
-  { año: '2026', texto: 'Evoluciona a CTDO Group S.A.S., con el mismo NIT.' },
+  { año: '2004', items: [{ t: 'Nace COLOMBIATODO C.I. en Cali.' }] },
+  { año: '2005', items: [
+    { t: 'Acuerdo de corretaje con Aluminios Reynold Santodomingo para la exportación de aluminio.' },
+    { t: 'Inicio de operaciones de venta de carbón térmico nacional.' },
+  ] },
+  { año: '2012', items: [{ t: 'Se convierte en sociedad por acciones simplificada (S.A.S.).' }] },
+  { año: '2022', items: [{ t: 'Se estructura un proyecto de cacao en colaboración con una empresa israelí.' }] },
+  { año: '2023 – 2025', items: [{ t: 'Se ejecutan proyectos de consultoría masiva en Colombia en joint venture.' }] },
+  { año: '2026', items: [
+    { t: 'Nace STGreenly para dar solución ambiental a los clientes.', url: 'https://www.stgreenly.com', dominio: 'stgreenly.com' },
+    { t: 'Alianza de bilingüismo con avatares de inteligencia artificial.', url: 'https://www.hellonian.com', dominio: 'hellonian.com' },
+    { t: 'Consultorías masivas para la Cámara de Comercio de Cali.' },
+    { t: 'Piloto de ACTIVA con la Cámara de Comercio de Buga, con miras al cumplimiento de la Ley 018.' },
+    { t: 'Tras el terremoto del 10 de agosto, se caracterizan más de 3.690 empresas.' },
+    { t: 'Desarrollo de plataformas propias de consultoría: ACTIVA y MásRentable I, II y III.' },
+    { t: 'Evoluciona a CTDO Group S.A.S., con el mismo NIT.' },
+  ] },
 ];
 ---
 
@@ -146,7 +159,7 @@ const hitos = [
         <dt class="mt-2 text-sm text-corporativo-textoMutado">años de trayectoria empresarial</dt>
       </div>
       <div>
-        <dd class="font-display font-extrabold text-5xl md:text-6xl text-brand-ctdo">+3.300</dd>
+        <dd class="font-display font-extrabold text-5xl md:text-6xl text-brand-ctdo">+3.690</dd>
         <dt class="mt-2 text-sm text-corporativo-textoMutado">empresas atendidas junto a cámaras de comercio, cajas de compensación y alcaldías</dt>
       </div>
       <div>
@@ -176,7 +189,7 @@ const hitos = [
   <section id="grupo" class="scroll-mt-20 bg-white py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">El grupo</p>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Quiénes somos</p>
         <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
         <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Coherencia que se convierte en resultados.</h2>
         <p class="mt-6 text-corporativo-textoMutado leading-relaxed">
@@ -204,12 +217,19 @@ const hitos = [
         )}
         <div class="rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-8 md:p-10">
           <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
-          <ol class="mt-8 relative border-l-2 border-blue-200 space-y-8">
+          <ol class="mt-8 relative border-l-2 border-blue-200 space-y-7">
             {hitos.map((h) => (
               <li class="pl-8 relative">
                 <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-brand-ctdo"></span>
                 <p class="font-display font-extrabold text-2xl text-brand-ctdo">{h.año}</p>
-                <p>{h.texto}</p>
+                <ul class={`mt-1 space-y-1.5 ${h.items.length > 1 ? 'list-disc pl-5 marker:text-brand-cielo' : ''}`}>
+                  {h.items.map((i) => (
+                    <li class="leading-snug">
+                      {i.t}
+                      {i.url && <> <a href={i.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-ctdo hover:underline whitespace-nowrap">{i.dominio} ↗</a></>}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
@@ -318,7 +338,7 @@ const hitos = [
   <section class="bg-white py-20 md:py-24">
     <div class={`max-w-5xl mx-auto px-6 ${fotoGerente ? 'grid md:grid-cols-[220px_1fr] gap-10 items-center' : 'text-center'}`}>
       {fotoGerente && (
-        <img src={fotoGerente} alt="Rafael Solarte, Gerente General de CTDO Group" width="640" height="640" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
+        <img src={fotoGerente} alt="Rafael Solarte, Director General de CTDO Group" width="640" height="640" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
       )}
       <div>
         <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Cómo trabajamos</p>
@@ -326,7 +346,7 @@ const hitos = [
           “Identificamos la restricción que frena su empresa y la convertimos en un plan con metas medibles.”
         </blockquote>
         <p class="mt-8 font-semibold">Rafael Solarte</p>
-        <p class="text-sm text-corporativo-textoMutado">Gerente General · CTDO Group S.A.S.</p>
+        <p class="text-sm text-corporativo-textoMutado">Director General del Grupo · CTDO Group S.A.S.</p>
         <a href="https://www.rafasolarte.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-brand-ctdo hover:underline">rafasolarte.com ↗</a>
       </div>
     </div>
