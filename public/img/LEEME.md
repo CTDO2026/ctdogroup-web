@@ -23,7 +23,7 @@ Nombres exactos de archivo (sin el logo, la tarjeta muestra el nombre en texto):
 Nombres exactos de archivo. Fotos reales de personas trabajando, luz natural, sin poses (manual de marca, sección 6).
 - `inicio.jpg`: foto principal de la portada (horizontal, mínimo 1600 px de ancho).
 - `equipo.jpg`: foto del equipo para la sección "El grupo".
-- `rafael-solarte.jpg`: retrato del Director General (vertical o cuadrado).
+- (Las fotos del equipo, incluida la de Rafael Solarte, van en la carpeta equipo/.)
 
 ## equipo/
 Una foto cuadrada por persona (mínimo 600 × 600 px), con el nombre de archivo indicado en la lista `equipo` de `src/pages/index.astro`

@@ -64,9 +64,9 @@ const nombresClientes = {
 const clientes = listarImagenes('clientes').map((c) => ({ ...c, nombre: nombresClientes[c.id] ?? c.nombre }));
 
 // Equipo: la foto va en public/img/equipo/<id>.jpg. Sin foto, la persona no aparece.
-// Rafael Solarte aparece aparte, en la sección de liderazgo.
 // Agregue el cargo de cada persona en "cargo" cuando lo tenga definido.
 const equipo = [
+  { id: 'rafael-solarte', nombre: 'Rafael Solarte', cargo: 'Director General del Grupo' },
   { id: 'vivian-rodriguez', nombre: 'Vivian Rodríguez', cargo: 'Directora de Consolidación y Sostenibilidad Empresarial' },
   { id: 'juan-alejandro-solarte', nombre: 'Alejandro Solarte', cargo: 'Desarrollo Web y Plataformas' },
   { id: 'paola-zapata', nombre: 'Paola Zapata', cargo: 'Líder E-commerce' },
@@ -74,7 +74,6 @@ const equipo = [
 ].map((p) => ({ ...p, foto: buscarImagen('equipo', p.id) })).filter((p) => p.foto);
 const fotoInicio = buscarImagen('fotos', 'inicio');
 const fotoEquipo = buscarImagen('fotos', 'equipo');
-const fotoGerente = buscarImagen('fotos', 'rafael-solarte');
 
 const hitos = [
   { año: '2004', items: [{ t: 'Nace COLOMBIATODO C.I. en Cali.' }] },
@@ -344,32 +343,17 @@ const hitos = [
     </div>
   </section>
 
-  <!-- ═══════════ LIDERAZGO ═══════════ -->
-  <section class="bg-white py-14 md:py-16">
-    <div class={`max-w-5xl mx-auto px-6 ${fotoGerente ? 'grid md:grid-cols-[220px_1fr] gap-10 items-center' : 'text-center'}`}>
-      {fotoGerente && (
-        <img src={fotoGerente} alt="Rafael Solarte, Director General de CTDO Group" width="640" height="640" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
-      )}
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Cómo trabajamos</p>
-        <blockquote class="mt-5 font-display font-bold text-2xl md:text-3xl leading-snug tracking-tight">
-          “Analizamos las compañías financieramente y guiamos a los empresarios a través de las restricciones que drenan su caja, para ir hacia una rentabilidad sostenible.”
-        </blockquote>
-        <p class="mt-8 font-semibold">Rafael Solarte</p>
-        <p class="text-sm text-corporativo-textoMutado">Director General del Grupo · CTDO Group S.A.S.</p>
-        <a href="https://www.rafasolarte.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-brand-ctdo hover:underline">rafasolarte.com ↗</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ═══════════ EQUIPO (solo aparece si hay fotos en public/img/equipo) ═══════════ -->
   {equipo.length > 0 && (
     <section id="equipo" class="scroll-mt-20 bg-corporativo-fondoGris py-16 md:py-20 border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl">
+        <div class="max-w-4xl">
           <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Nuestro equipo</p>
           <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
           <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Las personas que acompañan a su empresa.</h2>
+          <p class="mt-6 font-display font-bold text-xl md:text-2xl leading-snug tracking-tight">
+            “Analizamos las compañías financieramente y guiamos a los empresarios a través de las restricciones que drenan su caja, para ir hacia una rentabilidad sostenible.”
+          </p>
         </div>
         <ul class="mt-10 grid md:grid-cols-2 gap-5">
           {equipo.map((p) => (
