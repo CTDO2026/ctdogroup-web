@@ -1,74 +1,35 @@
 ---
-// Importar componentes de logotipos vectoriales SVG si se requiere
+const links = [
+  { href: '/#grupo', label: 'Quiénes somos' },
+  { href: '/#lineas', label: 'Líneas de negocio' },
+  { href: '/#marcas', label: 'Marcas' },
+  { href: '/#aliados', label: 'Aliados' },
+  { href: '/#equipo', label: 'Equipo' },
+];
 ---
-<header class="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm h-20 flex items-center">
-  <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
-    
-    <div class="flex-shrink-0">
-      <a href="/" class="text-xl font-extrabold text-corporativo-textoOscuro tracking-tight flex items-center gap-1">
-        CTDO<span class="text-brand-ctdo font-medium">GROUP</span>
-      </a>
-    </div>
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="/" class="flex items-center" aria-label="CTDO Group, inicio">
+      <img src="/marca/logo-ctdo-group.svg" alt="CTDO Group" class="h-7 md:h-8 w-auto" width="186" height="32" />
+    </a>
 
-    <nav class="hidden md:flex space-x-8 items-center h-full">
-      <a href="/" class="text-sm font-medium text-corporativo-textoMutado hover:text-brand-ctdo">Inicio</a>
-
-      <!-- Línea 01 · Consultoría -->
-      <div class="relative group py-4">
-        <button class="flex items-center gap-1 text-sm font-medium text-corporativo-textoMutado group-hover:text-brand-ctdo">
-          Consultoría
-          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-        </button>
-        <div class="absolute top-14 left-0 hidden group-hover:block w-80 bg-white border border-slate-100 rounded-xl shadow-xl p-4">
-          <div class="space-y-2">
-            <a href="/consultoria/ambiental" class="block p-2 rounded-lg bg-emerald-50/50 hover:bg-emerald-50 border border-transparent hover:border-brand-stgreenly/20">
-              <p class="text-sm font-bold text-brand-stgreenly">STGreenly — Sostenibilidad Ambiental</p>
-            </a>
-            <a href="/consultoria/customer-experience" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">CX — Customer Experience</p>
-            </a>
-            <a href="/consultoria/liderazgo" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">Liderazgo Coherente / Cuántico</p>
-            </a>
-            <a href="https://www.masrentable.co" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">MásRentable</p>
-            </a>
-            <a href="https://www.rafasolarte.com" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">Marca Personal — Rafael Solarte</p>
-            </a>
-            <a href="https://www.hellonian.com" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">NIAN — Coaching de Inglés con IA</p>
-            </a>
-            <a href="/consultoria/desarrollo-de-software" class="block p-2 rounded-lg hover:bg-slate-50">
-              <p class="text-sm font-semibold text-corporativo-textoOscuro">Agencia de Desarrollo de Software</p>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Línea 02 · Comercial B2B -->
-      <div class="relative group py-4">
-        <button class="flex items-center gap-1 text-sm font-medium text-corporativo-textoMutado group-hover:text-brand-ctdo">
-          Comercial B2B
-          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-        </button>
-        <div class="absolute top-14 left-0 hidden group-hover:block w-72 bg-white border border-slate-100 rounded-xl shadow-xl p-4">
-          <div class="space-y-2">
-            <a href="https://colombiatodo.com" target="_blank" rel="noopener noreferrer" class="block mt-2 p-2 bg-orange-50 text-center rounded-lg text-xs font-bold text-brand-colombiatodo hover:bg-orange-100">Colombiatodo — Visitar sitio ↗</a>
-            <a href="/comercial-b2b/commodities" class="block p-2 rounded-lg hover:bg-slate-50 text-sm font-semibold text-corporativo-textoOscuro">Commodities</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Línea 03 · Grupos Electrógenos -->
-      <a href="/grupos-electrogenos" class="text-sm font-medium text-corporativo-textoMutado hover:text-brand-ctdo">Grupos Electrógenos</a>
-
-      <!-- Línea 04 · Agencia de Seguros -->
-      <a href="/seguros" class="text-sm font-medium text-corporativo-textoMutado hover:text-brand-ctdo">Agencia de Seguros</a>
+    <nav class="hidden md:flex items-center gap-8">
+      {links.map((l) => (
+        <a href={l.href} class="text-sm font-medium text-corporativo-textoMutado hover:text-brand-ctdo transition-colors">{l.label}</a>
+      ))}
+      <a href="/#contacto" class="bg-brand-ctdo hover:bg-brand-ctdoOscuro text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">Hablemos</a>
     </nav>
 
-    <div class="hidden md:block">
-      <a href="#contacto" class="bg-brand-ctdo hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm">Contacto Central</a>
-    </div>
+    <details class="md:hidden relative">
+      <summary class="list-none cursor-pointer p-2 rounded-lg border border-slate-200" aria-label="Abrir menú">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </summary>
+      <div class="absolute right-0 mt-3 w-60 bg-white border border-slate-200 rounded-caja shadow-xl p-3 flex flex-col">
+        {links.map((l) => (
+          <a href={l.href} class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-corporativo-fondoAzul">{l.label}</a>
+        ))}
+        <a href="/#contacto" class="mt-2 text-center bg-brand-ctdo text-white text-sm font-semibold px-4 py-2.5 rounded-lg">Hablemos</a>
+      </div>
+    </details>
   </div>
 </header>
