@@ -13,7 +13,7 @@ Logos de empresas e instituciones atendidas (cámaras de comercio, cajas de comp
 ## aliados/
 Nombres exactos de archivo:
 - `koral-seguros.png` (o .svg)
-- `red-de-aliados.png` (opcional)
+- `red-iq.png` (o .svg)
 
 ## marcas/
 Nombres exactos de archivo (sin el logo, la tarjeta muestra el nombre en texto):

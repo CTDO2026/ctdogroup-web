@@ -35,7 +35,7 @@ const lineas = [
     color: '#0CAA4C',
     titulo: 'Aliados',
     texto: 'Una red de aliados estratégicos que amplía lo que podemos ofrecer a cada cliente.',
-    items: ['Koral Seguros', 'Red de aliados estratégicos'],
+    items: ['Koral Seguros', 'RED IQ'],
   },
 ];
 
@@ -50,7 +50,7 @@ const marcas = [
 
 const aliados = [
   { id: 'koral-seguros', nombre: 'Koral Seguros', texto: 'Agencia de seguros: protección y gestión del riesgo para personas, empresas y patrimonios.', url: 'https://www.koralseguros.com', dominio: 'koralseguros.com' },
-  { id: 'red-de-aliados', nombre: 'Red de aliados estratégicos', texto: 'Empresas independientes que complementan nuestra oferta. Cada aliado conserva su marca y su identidad.' },
+  { id: 'red-iq', nombre: 'RED IQ', texto: 'Analítica de datos y tableros de control en tiempo real para la toma de decisiones.', url: 'https://rediqsba.com', dominio: 'rediqsba.com', logoConNombre: true },
 ].map((a) => ({ ...a, logo: buscarImagen('aliados', a.id) }));
 
 // Nombres con tildes para el texto alternativo de los logos de clientes.
@@ -216,34 +216,29 @@ const hitos = [
         </div>
       </div>
 
-      <!-- Nuestra historia: los primeros hitos en fila y 2026 en una tarjeta ancha -->
-      <div class="mt-14">
+      <!-- Nuestra historia: línea de tiempo horizontal en computador, vertical en celular -->
+      <div class="mt-14 rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-6 md:p-8">
         <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
-        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
-        <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {hitos.slice(0, -1).map((h) => (
-            <li class="rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-5" style="border-top: 3px solid #0066CC">
-              <p class="font-display font-extrabold text-xl text-brand-ctdo">{h.año}</p>
-              <ul class="mt-2 space-y-2 text-sm leading-snug">
-                {h.items.map((i) => <li>{i.t}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        {hitos.slice(-1).map((h) => (
-          <div class="mt-4 rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-6 md:p-8" style="border-top: 3px solid #0066CC">
-            <p class="font-display font-extrabold text-2xl text-brand-ctdo">{h.año}</p>
-            <ul class="mt-3 grid md:grid-cols-2 gap-x-10 gap-y-2.5 text-sm leading-snug list-disc pl-5 marker:text-brand-cielo">
-              {h.items.map((i) => (
-                <li>
-                  {i.t}
-                  {i.url && <> <a href={i.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-ctdo hover:underline whitespace-nowrap">{i.dominio} ↗</a></>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <p class="mt-4 text-xs text-slate-500">CTDO Group S.A.S. · NIT 805.029.525-1 · Cali, Colombia</p>
+        <div class="relative mt-6">
+          <div class="hidden lg:block absolute left-0 right-0 top-[7px] h-0.5 bg-blue-200" aria-hidden="true"></div>
+          <ol class="relative grid lg:grid-cols-8 gap-x-6 gap-y-5 border-l-2 border-blue-200 lg:border-l-0 pl-6 lg:pl-0">
+            {hitos.map((h, n) => (
+              <li class={`relative ${n === hitos.length - 1 ? 'lg:col-span-3' : ''}`}>
+                <span class="absolute -left-[33px] lg:left-0 top-0 w-4 h-4 rounded-full bg-white border-4 border-brand-ctdo"></span>
+                <p class="lg:mt-7 font-display font-extrabold text-lg text-brand-ctdo leading-none">{h.año}</p>
+                <ul class={`mt-2 space-y-1 text-[13px] leading-snug text-corporativo-textoOscuro ${h.items.length > 1 ? 'list-disc pl-4 marker:text-brand-cielo' : ''} ${h.items.length > 3 ? 'lg:columns-2 lg:gap-6 [&>li]:break-inside-avoid [&>li]:mb-1' : ''}`}>
+                  {h.items.map((i) => (
+                    <li>
+                      {i.t}
+                      {i.url && <> <a href={i.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-ctdo hover:underline whitespace-nowrap">{i.dominio} ↗</a></>}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p class="mt-6 text-xs text-slate-500">CTDO Group S.A.S. · NIT 805.029.525-1 · Cali, Colombia</p>
       </div>
     </div>
   </section>
@@ -329,10 +324,9 @@ const hitos = [
               {...(a.url ? { href: a.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
               class={`bg-white rounded-caja border border-slate-200 p-8 ${a.url ? 'hover:shadow-xl hover:shadow-slate-900/5 transition-shadow' : ''}`}
             >
-              <div class="min-h-12 flex items-center">
-                {a.logo
-                  ? <img src={a.logo} alt={a.nombre} loading="lazy" class="max-h-12 w-auto max-w-[200px] object-contain" />
-                  : <p class="font-display font-extrabold text-2xl">{a.nombre}</p>}
+              <div class="min-h-12 flex items-center gap-4">
+                {a.logo && <img src={a.logo} alt={`Logo ${a.nombre}`} loading="lazy" class="h-12 w-auto max-w-[200px] object-contain rounded-md" />}
+                {!(a.logo && a.logoConNombre) && <p class="font-display font-extrabold text-2xl">{a.nombre}</p>}
               </div>
               <p class="mt-4 text-sm text-corporativo-textoMutado leading-relaxed">{a.texto}</p>
               {a.url && <p class="mt-6 text-sm font-semibold text-brand-ctdo">{a.dominio} ↗</p>}
