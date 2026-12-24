@@ -187,54 +187,64 @@ const hitos = [
 
   <!-- ═══════════ EL GRUPO ═══════════ -->
   <section id="grupo" class="scroll-mt-20 bg-white py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Quiénes somos</p>
-        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
-        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Coherencia que se convierte en resultados.</h2>
-        <p class="mt-6 text-corporativo-textoMutado leading-relaxed">
-          Nuestro propósito es convertir la coherencia de los equipos de trabajo en resultados financieros medibles para las empresas y las regiones donde operan.
-        </p>
-        <p class="mt-4 text-corporativo-textoMutado leading-relaxed">
-          CTDO Group S.A.S. es la nueva razón social de COLOMBIATODO C.I. S.A.S.: la misma sociedad, con el mismo NIT y más de 20 años de trayectoria.
-        </p>
-
-        <div class="mt-10 grid sm:grid-cols-2 gap-4">
-          <div class="rounded-caja border border-slate-200 p-6">
-            <p class="font-display font-extrabold text-3xl text-brand-ctdo">CT</p>
-            <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">Colombiatodo</strong>, nuestro origen y más de 20 años de trayectoria.</p>
-          </div>
-          <div class="rounded-caja border border-slate-200 p-6">
-            <p class="font-display font-extrabold text-3xl text-brand-ctdo">DO</p>
-            <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">“Hacer”</strong> en inglés: ejecución y movimiento.</p>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Quiénes somos</p>
+          <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+          <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Coherencia que se convierte en resultados.</h2>
+          <p class="mt-6 text-corporativo-textoMutado leading-relaxed">
+            Nuestro propósito es convertir la coherencia de los equipos de trabajo en resultados financieros medibles para las empresas y las regiones donde operan.
+          </p>
+          <p class="mt-4 text-corporativo-textoMutado leading-relaxed">
+            CTDO Group S.A.S. es la nueva razón social de COLOMBIATODO C.I. S.A.S.: la misma sociedad, con el mismo NIT y más de 20 años de trayectoria.
+          </p>
+        </div>
+        <div class="space-y-4">
+          {fotoEquipo && (
+            <img src={fotoEquipo} alt="Equipo de trabajo de CTDO Group" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-caja" />
+          )}
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-caja border border-slate-200 p-6">
+              <p class="font-display font-extrabold text-3xl text-brand-ctdo">CT</p>
+              <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">Colombiatodo</strong>, nuestro origen y más de 20 años de trayectoria.</p>
+            </div>
+            <div class="rounded-caja border border-slate-200 p-6">
+              <p class="font-display font-extrabold text-3xl text-brand-ctdo">DO</p>
+              <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">“Hacer”</strong> en inglés: ejecución y movimiento.</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="space-y-6">
-        {fotoEquipo && (
-          <img src={fotoEquipo} alt="Equipo de trabajo de CTDO Group" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-caja" />
-        )}
-        <div class="rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-8 md:p-10">
-          <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
-          <ol class="mt-8 relative border-l-2 border-blue-200 space-y-7">
-            {hitos.map((h) => (
-              <li class="pl-8 relative">
-                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-brand-ctdo"></span>
-                <p class="font-display font-extrabold text-2xl text-brand-ctdo">{h.año}</p>
-                <ul class={`mt-1 space-y-1.5 ${h.items.length > 1 ? 'list-disc pl-5 marker:text-brand-cielo' : ''}`}>
-                  {h.items.map((i) => (
-                    <li class="leading-snug">
-                      {i.t}
-                      {i.url && <> <a href={i.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-ctdo hover:underline whitespace-nowrap">{i.dominio} ↗</a></>}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-          <p class="mt-8 text-xs text-slate-500">CTDO Group S.A.S. · NIT 805.029.525-1 · Cali, Colombia</p>
-        </div>
+      <!-- Nuestra historia: los primeros hitos en fila y 2026 en una tarjeta ancha -->
+      <div class="mt-20">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {hitos.slice(0, -1).map((h) => (
+            <li class="rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-5" style="border-top: 3px solid #0066CC">
+              <p class="font-display font-extrabold text-xl text-brand-ctdo">{h.año}</p>
+              <ul class="mt-2 space-y-2 text-sm leading-snug">
+                {h.items.map((i) => <li>{i.t}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        {hitos.slice(-1).map((h) => (
+          <div class="mt-4 rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-6 md:p-8" style="border-top: 3px solid #0066CC">
+            <p class="font-display font-extrabold text-2xl text-brand-ctdo">{h.año}</p>
+            <ul class="mt-3 grid md:grid-cols-2 gap-x-10 gap-y-2.5 text-sm leading-snug list-disc pl-5 marker:text-brand-cielo">
+              {h.items.map((i) => (
+                <li>
+                  {i.t}
+                  {i.url && <> <a href={i.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-ctdo hover:underline whitespace-nowrap">{i.dominio} ↗</a></>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="mt-4 text-xs text-slate-500">CTDO Group S.A.S. · NIT 805.029.525-1 · Cali, Colombia</p>
       </div>
     </div>
   </section>
