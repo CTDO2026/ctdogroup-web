@@ -1,224 +1,227 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { buscarImagen, listarImagenes } from '../lib/imagenes.js';
 
-const areas = [
+// ─────────────────────────────────────────────────────────────
+// Contenido tomado del Manual de Marca CTDO Group v1.0.
+// Fotos y logos: ver public/img/LEEME.md. Si falta un archivo,
+// ese espacio no se muestra.
+// ─────────────────────────────────────────────────────────────
+
+const lineas = [
   {
-    n: '01',
-    titulo: 'Consolidación y Sostenibilidad Empresarial',
-    texto: 'Consultoría y acompañamiento para que las empresas crezcan con rentabilidad y equipos coherentes: estrategia, finanzas, gestión comercial nacional e internacional, mercadeo, talento humano, cultura organizacional y sostenibilidad económica, social y ambiental, apoyados en software, analítica de datos e inteligencia artificial.',
-    marcas: ['ACTIVA', 'MasRentable', 'Stgreenly', 'Hellonian'],
+    letra: 'C',
+    color: '#4EA3FF',
+    titulo: 'Consolidación y Desarrollo Empresarial',
+    texto: 'Identificamos la restricción que frena su empresa y la convertimos en un plan con metas medibles: productividad, sostenibilidad, talento y rentabilidad.',
+    items: ['ACTIVA', 'STGreenly', 'People', 'MásRentable'],
   },
   {
-    n: '02',
-    titulo: 'Comercio Nacional e Internacional B2B y B2C',
-    texto: 'Compra, venta, distribución, importación y exportación de bienes, en especial productos colombianos. Desarrollamos marcas propias y representamos a empresas nacionales y extranjeras.',
-    marcas: ['Colombiatodo', 'Econeat', 'Colombianitas'],
+    letra: 'T',
+    color: '#F7931E',
+    titulo: 'Comercio Nacional e Internacional B2B / B2C',
+    texto: 'Conectamos productos colombianos con compradores en Colombia y el exterior, en canales físicos y electrónicos.',
+    items: ['Colombiatodo', 'Commodities', 'ALCARRITO'],
   },
   {
-    n: '03',
+    letra: 'D',
+    color: '#EE203B',
     titulo: 'Servicios Industriales',
-    texto: 'Venta, instalación, puesta en marcha, mantenimiento y soporte de grupos electrógenos y sistemas de energía de respaldo, soluciones renovables y eficiencia energética, con ingeniería y consultoría técnica.',
-    marcas: ['Power Solutions'],
+    texto: 'Mantenimiento especializado, grupos electrógenos y energía para que su operación no se detenga.',
+    items: ['Mantenimiento especializado', 'Grupos electrógenos y energía'],
   },
   {
-    n: '04',
-    titulo: 'Alianzas y Nuevas Oportunidades',
-    texto: 'Alianzas estratégicas y co-branding con empresas que complementan nuestra oferta, e incubación e inversión en nuevos emprendimientos.',
-    marcas: ['Koral Seguros', 'RED IQ'],
-    aliados: true,
+    letra: 'O',
+    color: '#0CAA4C',
+    titulo: 'Aliados',
+    texto: 'Una red de aliados estratégicos que amplía lo que podemos ofrecer a cada cliente.',
+    items: ['Koral Seguros', 'Red de aliados estratégicos'],
   },
 ];
 
 const marcas = [
-  {
-    nombre: 'ACTIVA',
-    area: 'Consolidación empresarial',
-    texto: 'Nuestro modelo propio de acompañamiento empresarial, con base tecnológica y transversal a todo el grupo.',
-    destacado: true,
-  },
-  {
-    nombre: 'MasRentable',
-    area: 'Consolidación empresarial',
-    texto: 'Programa para fortalecer la rentabilidad de micro y pequeñas empresas. Más de 1.000 empresas impactadas.',
-    url: 'https://www.masrentable.co',
-    dominio: 'masrentable.co',
-  },
-  {
-    nombre: 'Stgreenly',
-    area: 'Sostenibilidad',
-    texto: 'Consultoría en gestión ambiental, cumplimiento normativo y sostenibilidad estratégica para empresas.',
-    url: 'https://www.stgreenly.com',
-    dominio: 'stgreenly.com',
-  },
-  {
-    nombre: 'Hellonian',
-    area: 'Bilingüismo con IA',
-    texto: 'Coaching de inglés de negocios con inteligencia artificial para líderes y equipos, desde el celular.',
-    url: 'https://www.hellonian.com',
-    dominio: 'hellonian.com',
-  },
-  {
-    nombre: 'Colombiatodo',
-    area: 'Comercio internacional',
-    texto: 'Comercio B2B nacional e internacional: conectamos compradores con proveedores confiables de Colombia.',
-    url: 'https://www.colombiatodo.com',
-    dominio: 'colombiatodo.com',
-  },
-  {
-    nombre: 'Econeat',
-    area: 'Cuidado personal',
-    texto: 'Crema limpiadora y humectante de manos sin agua, pensada para trabajadores que manipulan grasa y pintura.',
-  },
-  {
-    nombre: 'Colombianitas',
-    area: 'Artesanía colombiana',
-    texto: 'Muñecas típicas colombianas hechas a mano por madres cabeza de hogar.',
-  },
-  {
-    nombre: 'Power Solutions',
-    area: 'Energía industrial',
-    texto: 'Grupos electrógenos de 8 a 1.250 kW: venta, instalación y mantenimiento para la continuidad de su operación.',
-  },
-];
+  { id: 'activa', nombre: 'ACTIVA', linea: 'C', color: '#4EA3FF', etiqueta: 'Productividad', texto: 'Modelo propio de acompañamiento para que las empresas ordenen su gestión, alineen a sus equipos y midan resultados.', destacado: true },
+  { id: 'stgreenly', nombre: 'STGreenly', linea: 'C', color: '#4EA3FF', etiqueta: 'Sostenibilidad', texto: 'Gestión ambiental, cumplimiento normativo y sostenibilidad estratégica para empresas.', url: 'https://www.stgreenly.com', dominio: 'stgreenly.com' },
+  { id: 'people', nombre: 'People', linea: 'C', color: '#4EA3FF', etiqueta: 'Talento', texto: 'Desarrollo del talento y los equipos de trabajo. Incluye Hellonian, coaching de inglés de negocios con inteligencia artificial.', url: 'https://www.hellonian.com', dominio: 'hellonian.com' },
+  { id: 'masrentable', nombre: 'MásRentable', linea: 'C', color: '#4EA3FF', etiqueta: 'Rentabilidad', texto: 'Programa para fortalecer la rentabilidad de micro y pequeñas empresas.', url: 'https://www.masrentable.co', dominio: 'masrentable.co' },
+  { id: 'colombiatodo', nombre: 'Colombiatodo', linea: 'T', color: '#F7931E', etiqueta: 'Venta online B2B y B2C', texto: 'Productos colombianos para empresas y consumidores, con más de 20 años de trayectoria.', url: 'https://www.colombiatodo.com', dominio: 'colombiatodo.com' },
+  { id: 'commodities', nombre: 'Commodities', linea: 'T', color: '#F7931E', etiqueta: 'Materias primas', texto: 'Intermediación y suministro de materias primas para compradores corporativos en Colombia y el exterior.' },
+  { id: 'alcarrito', nombre: 'ALCARRITO', linea: 'T', color: '#F7931E', etiqueta: 'E-commerce', texto: 'Canal de comercio electrónico del grupo.' },
+].map((m) => ({ ...m, logo: buscarImagen('marcas', m.id) }));
+
+const aliados = [
+  { id: 'koral-seguros', nombre: 'Koral Seguros', texto: 'Agencia de seguros: protección y gestión del riesgo para personas, empresas y patrimonios.', url: 'https://www.koralseguros.com', dominio: 'koralseguros.com' },
+  { id: 'red-de-aliados', nombre: 'Red de aliados estratégicos', texto: 'Empresas independientes que complementan nuestra oferta. Cada aliado conserva su marca y su identidad.' },
+].map((a) => ({ ...a, logo: buscarImagen('aliados', a.id) }));
+
+const clientes = listarImagenes('clientes');
+const fotoInicio = buscarImagen('fotos', 'inicio');
+const fotoEquipo = buscarImagen('fotos', 'equipo');
+const fotoGerente = buscarImagen('fotos', 'rafael-solarte');
 
 const hitos = [
-  { año: '2004', texto: 'Nace Colombiatodo C.I. en Cali.' },
-  { año: '2007', texto: 'Se transforma en sociedad anónima.' },
-  { año: '2012', texto: 'Se convierte en S.A.S.' },
+  { año: '2004', texto: 'Nace COLOMBIATODO C.I. en Cali.' },
+  { año: '2012', texto: 'Se convierte en sociedad por acciones simplificada.' },
   { año: '2026', texto: 'Evoluciona a CTDO Group S.A.S., con el mismo NIT.' },
 ];
 ---
 
-<Layout title="Holding de consultoría y negocios">
+<Layout title="Transformamos empresas. Desarrollamos regiones.">
 
-  <!-- ═══════════ HERO ═══════════ -->
+  <!-- ═══════════ PORTADA ═══════════ -->
   <section class="relative overflow-hidden bg-white">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
-      style="background-image: linear-gradient(rgba(30,64,175,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(30,64,175,.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 30%, transparent 75%);"></div>
-    <div class="absolute -top-40 right-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none" aria-hidden="true"
-      style="background: radial-gradient(circle, rgba(59,99,214,.16) 0%, rgba(59,99,214,0) 65%);"></div>
+    <!-- Órbitas (manual, sección 6): sangradas por el borde, nunca completas al centro -->
+    <svg class="absolute -right-48 -top-40 w-[760px] h-[760px] pointer-events-none" viewBox="0 0 760 760" fill="none" aria-hidden="true">
+      <circle cx="380" cy="380" r="370" stroke="#4EA3FF" stroke-opacity=".25" />
+      <circle cx="380" cy="380" r="290" stroke="#4EA3FF" stroke-opacity=".25" />
+      <circle cx="380" cy="380" r="210" stroke="#4EA3FF" stroke-opacity=".25" />
+      <circle cx="250" cy="560" r="34" fill="#4EA3FF" fill-opacity=".9" />
+      <circle cx="380" cy="380" r="120" fill="#0066CC" fill-opacity=".08" />
+    </svg>
 
-    <div class="relative max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="relative max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-24 grid lg:grid-cols-12 gap-14 items-center">
       <div class="lg:col-span-7">
-        <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo bg-corporativo-fondoAzul border border-blue-100 px-4 py-2 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-ctdo"></span>
-          Holding empresarial · Desde 2004
-        </p>
-        <h1 class="mt-7 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
-          Consultoría y negocios que hacen
-          <span class="text-brand-ctdo">crecer a las empresas.</span>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Grupo empresarial colombiano</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h1 class="mt-7 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08]">
+          Transformamos empresas.
+          <span class="block text-brand-ctdo">Desarrollamos regiones.</span>
         </h1>
         <p class="mt-6 text-lg text-corporativo-textoMutado leading-relaxed max-w-2xl">
-          CTDO Group reúne marcas propias de consultoría, comercio nacional e internacional y servicios industriales bajo un mismo respaldo: 22 años acompañando a organizaciones desde Colombia hacia Latinoamérica y Estados Unidos.
+          Integramos consultoría, comercio nacional e internacional, servicios industriales y una red de aliados para que cada empresa crezca con resultados medibles.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href="#contacto" class="bg-brand-ctdo hover:bg-blue-800 text-white font-semibold px-7 py-3.5 rounded-lg shadow-lg shadow-blue-900/10 transition-colors">Hablemos de su empresa</a>
-          <a href="#marcas" class="border border-slate-300 hover:border-brand-ctdo hover:text-brand-ctdo font-semibold px-7 py-3.5 rounded-lg transition-colors">Conozca nuestras marcas</a>
+          <a href="#contacto" class="bg-brand-ctdo hover:bg-brand-ctdoOscuro text-white font-semibold px-7 py-3.5 rounded-lg transition-colors">Hablemos de su empresa</a>
+          <a href="#lineas" class="border border-slate-300 bg-white hover:border-brand-ctdo hover:text-brand-ctdo font-semibold px-7 py-3.5 rounded-lg transition-colors">Conozca nuestras líneas</a>
         </div>
       </div>
 
-      <!-- Árbol de marcas -->
       <div class="lg:col-span-5">
-        <div class="bg-white/90 backdrop-blur border border-slate-200 rounded-2xl shadow-2xl shadow-blue-900/10 p-6 md:p-7">
-          <div class="text-center">
-            <div class="inline-block border-2 border-corporativo-textoOscuro rounded-xl px-6 py-3">
-              <span class="text-xl font-black tracking-tight">CTDO</span><span class="text-xl font-medium text-brand-ctdo">GROUP</span>
+        {fotoInicio ? (
+          <img src={fotoInicio} alt="Equipo de CTDO Group acompañando a una empresa" class="w-full aspect-[4/5] object-cover rounded-caja shadow-2xl shadow-slate-900/10" />
+        ) : (
+          <div class="bg-white border border-slate-200 rounded-caja shadow-2xl shadow-slate-900/10 p-6 md:p-7">
+            <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo text-center">Una marca madre, cuatro líneas</p>
+            <div class="mt-5 flex justify-center">
+              <img src="/marca/logo-ctdo-group.svg" alt="CTDO Group" class="h-9 w-auto" width="210" height="36" />
             </div>
-            <div class="mx-auto w-px h-6 bg-slate-300"></div>
-            <div class="bg-brand-ctdo text-white text-xs font-semibold uppercase tracking-widest rounded-lg py-2.5">Marcas respaldadas</div>
+            <div class="mx-auto w-px h-6 bg-slate-300 mt-4"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+              {lineas.map((l) => (
+                <div class="rounded-lg border border-slate-200 bg-corporativo-fondoGris p-3" style={`border-top: 3px solid ${l.color}`}>
+                  <p class="font-display font-extrabold text-lg" style={`color:${l.color}`}>{l.letra}</p>
+                  <p class="text-[13px] font-semibold leading-snug">{l.titulo}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div class="mt-4 grid grid-cols-2 gap-2.5">
-            {marcas.map((m) => (
-              <div class="rounded-lg border border-slate-200 bg-corporativo-fondoGris px-3 py-2.5 text-center">
-                <p class="text-sm font-bold leading-tight">{m.nombre}</p>
-                <p class="text-[11px] text-slate-500">by CTDO Group</p>
-              </div>
-            ))}
-          </div>
-          <p class="mt-4 text-center text-xs text-slate-500">+ Ecosistema de aliados: Koral Seguros · RED IQ</p>
-        </div>
+        )}
       </div>
-    </div>
-
-    <!-- Cifras -->
-    <div class="relative border-y border-slate-200 bg-corporativo-fondoGris">
-      <dl class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
-        <div><dt class="text-sm text-corporativo-textoMutado">Años de trayectoria</dt><dd class="text-4xl font-extrabold text-brand-ctdo mt-1">22</dd></div>
-        <div><dt class="text-sm text-corporativo-textoMutado">Marcas propias</dt><dd class="text-4xl font-extrabold text-brand-ctdo mt-1">8</dd></div>
-        <div><dt class="text-sm text-corporativo-textoMutado">Empresas impactadas con MasRentable</dt><dd class="text-4xl font-extrabold text-brand-ctdo mt-1">+1.000</dd></div>
-        <div><dt class="text-sm text-corporativo-textoMutado">Mercados</dt><dd class="text-xl md:text-2xl font-extrabold text-brand-ctdo mt-2 leading-tight">Colombia · LatAm · EE.UU.</dd></div>
-      </dl>
     </div>
   </section>
+
+  <!-- ═══════════ CIFRAS (aprobadas en el manual) ═══════════ -->
+  <section class="bg-corporativo-fondoGris border-y border-slate-200">
+    <dl class="max-w-7xl mx-auto px-6 py-12 grid sm:grid-cols-3 gap-10">
+      <div>
+        <dd class="font-display font-extrabold text-5xl md:text-6xl text-brand-ctdo">+20</dd>
+        <dt class="mt-2 text-sm text-corporativo-textoMutado">años de trayectoria empresarial</dt>
+      </div>
+      <div>
+        <dd class="font-display font-extrabold text-5xl md:text-6xl text-brand-ctdo">+3.300</dd>
+        <dt class="mt-2 text-sm text-corporativo-textoMutado">empresas atendidas junto a cámaras de comercio, cajas de compensación y alcaldías</dt>
+      </div>
+      <div>
+        <dd class="font-display font-extrabold text-5xl md:text-6xl text-brand-ctdo">4</dd>
+        <dt class="mt-2 text-sm text-corporativo-textoMutado">líneas de negocio bajo una misma marca madre</dt>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ═══════════ CLIENTES (solo aparece si hay logos en public/img/clientes) ═══════════ -->
+  {clientes.length > 0 && (
+    <section class="bg-white py-16 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-[.18em] text-corporativo-textoMutado">Empresas e instituciones que han confiado en nosotros</p>
+        <ul class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-10 gap-y-8 items-center">
+          {clientes.map((c) => (
+            <li class="flex justify-center">
+              <img src={c.src} alt={c.nombre} loading="lazy" class="max-h-14 w-auto max-w-[160px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <!-- ═══════════ EL GRUPO ═══════════ -->
   <section id="grupo" class="scroll-mt-20 bg-white py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">El grupo</p>
-        <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">De Colombiatodo a CTDO Group: la misma empresa, más grande.</h2>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">El grupo</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Coherencia que se convierte en resultados.</h2>
         <p class="mt-6 text-corporativo-textoMutado leading-relaxed">
-          Durante 22 años fuimos Colombiatodo C.I. Hoy somos <strong class="text-corporativo-textoOscuro">CTDO Group S.A.S.</strong>, conservando el mismo NIT y la misma trayectoria, para reunir bajo una sola marca madre todo lo que hemos construido.
+          Nuestro propósito es convertir la coherencia de los equipos de trabajo en resultados financieros medibles para las empresas y las regiones donde operan.
         </p>
         <p class="mt-4 text-corporativo-textoMutado leading-relaxed">
-          Creemos que los mejores resultados financieros nacen de equipos de trabajo alineados y de organizaciones coherentes. Por eso cada una de nuestras marcas funciona como un negocio autónomo y escalable, con el respaldo y la experiencia del grupo.
+          CTDO Group S.A.S. es la nueva razón social de COLOMBIATODO C.I. S.A.S.: la misma sociedad, con el mismo NIT y más de 20 años de trayectoria.
         </p>
 
-        <div class="mt-10 grid sm:grid-cols-3 gap-4">
-          <div class="rounded-xl border border-slate-200 p-5">
-            <p class="font-bold">Trayectoria</p>
-            <p class="mt-1 text-sm text-corporativo-textoMutado">Más de dos décadas de experiencia en gestión y comercio.</p>
+        <div class="mt-10 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-caja border border-slate-200 p-6">
+            <p class="font-display font-extrabold text-3xl text-brand-ctdo">CT</p>
+            <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">Colombiatodo</strong>, nuestro origen y más de 20 años de trayectoria.</p>
           </div>
-          <div class="rounded-xl border border-slate-200 p-5">
-            <p class="font-bold">Respaldo único</p>
-            <p class="mt-1 text-sm text-corporativo-textoMutado">Todas nuestras marcas, firmadas “by CTDO Group”.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-5">
-            <p class="font-bold">Coherencia</p>
-            <p class="mt-1 text-sm text-corporativo-textoMutado">Estrategia, equipos y resultados en la misma dirección.</p>
+          <div class="rounded-caja border border-slate-200 p-6">
+            <p class="font-display font-extrabold text-3xl text-brand-ctdo">DO</p>
+            <p class="mt-2 text-sm text-corporativo-textoMutado"><strong class="text-corporativo-textoOscuro">“Hacer”</strong> en inglés: ejecución y movimiento.</p>
           </div>
         </div>
       </div>
 
-      <div class="lg:pl-10">
-        <div class="rounded-2xl bg-corporativo-fondoAzul border border-blue-100 p-8 md:p-10">
-          <p class="text-sm font-bold text-brand-ctdo uppercase tracking-widest">Nuestra historia</p>
+      <div class="space-y-6">
+        {fotoEquipo && (
+          <img src={fotoEquipo} alt="Equipo de trabajo de CTDO Group" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-caja" />
+        )}
+        <div class="rounded-caja bg-corporativo-fondoAzul border border-blue-100 p-8 md:p-10">
+          <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
           <ol class="mt-8 relative border-l-2 border-blue-200 space-y-8">
             {hitos.map((h) => (
               <li class="pl-8 relative">
-                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white border-4 border-brand-ctdo"></span>
-                <p class="text-2xl font-extrabold text-brand-ctdo">{h.año}</p>
-                <p class="text-corporativo-textoOscuro">{h.texto}</p>
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-brand-ctdo"></span>
+                <p class="font-display font-extrabold text-2xl text-brand-ctdo">{h.año}</p>
+                <p>{h.texto}</p>
               </li>
             ))}
           </ol>
-          <p class="mt-8 text-xs text-slate-500">CTDO GROUP S.A.S. · Sigla CTDO S.A.S. · NIT 805.029.525-1 · Cámara de Comercio de Cali</p>
+          <p class="mt-8 text-xs text-slate-500">CTDO Group S.A.S. · NIT 805.029.525-1 · Cali, Colombia</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ ÁREAS DE NEGOCIO ═══════════ -->
-  <section id="areas" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+  <!-- ═══════════ LÍNEAS DE NEGOCIO ═══════════ -->
+  <section id="lineas" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-6">
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Áreas de negocio</p>
-        <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">Cuatro frentes, un solo propósito: empresas más sólidas.</h2>
-        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Organizamos el grupo en áreas que se complementan, para acompañar a las empresas desde la estrategia hasta la operación.</p>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Líneas de negocio</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Una marca madre, cuatro líneas.</h2>
+        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Cada línea acompaña a la empresa en un frente distinto, desde la estrategia hasta la operación.</p>
       </div>
 
       <div class="mt-14 grid md:grid-cols-2 gap-6">
-        {areas.map((a) => (
-          <article class="group bg-white rounded-2xl border border-slate-200 p-8 hover:border-brand-ctdo hover:shadow-xl hover:shadow-blue-900/5 transition-all">
+        {lineas.map((l) => (
+          <article class="bg-white rounded-caja border border-slate-200 p-8 hover:shadow-xl hover:shadow-slate-900/5 transition-shadow" style={`border-top: 4px solid ${l.color}`}>
             <div class="flex items-start gap-5">
-              <span class="text-sm font-extrabold text-brand-ctdo bg-corporativo-fondoAzul border border-blue-100 rounded-lg px-3 py-1.5">{a.n}</span>
+              <span class="font-display font-extrabold text-3xl leading-none" style={`color:${l.color}`}>{l.letra}</span>
               <div>
-                <h3 class="text-xl font-bold leading-snug">{a.titulo}</h3>
-                <p class="mt-3 text-sm text-corporativo-textoMutado leading-relaxed">{a.texto}</p>
-                <p class="mt-5 text-xs font-semibold uppercase tracking-widest text-slate-400">{a.aliados ? 'Aliados' : 'Marcas'}</p>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {a.marcas.map((m) => (
-                    <span class={`text-xs font-semibold px-3 py-1.5 rounded-full ${a.aliados ? 'border border-slate-300 text-corporativo-textoMutado' : 'bg-corporativo-fondoAzul text-brand-ctdo'}`}>{m}</span>
+                <h3 class="font-display font-bold text-xl leading-snug">{l.titulo}</h3>
+                <p class="mt-3 text-sm text-corporativo-textoMutado leading-relaxed">{l.texto}</p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {l.items.map((i) => (
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-corporativo-fondoGris border border-slate-200">{i}</span>
                   ))}
                 </div>
               </div>
@@ -229,38 +232,13 @@ const hitos = [
     </div>
   </section>
 
-  <!-- ═══════════ ACTIVA (PRIORIDAD) ═══════════ -->
-  <section id="activa" class="scroll-mt-20 bg-white py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-corporativo-fondoAzul via-white to-white p-10 md:p-16 grid lg:grid-cols-2 gap-10 items-center">
-        <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle, rgba(30,64,175,.12), transparent 70%);"></div>
-        <div class="relative">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Modelo propio</p>
-          <h2 class="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight">ACTIVA <span class="block text-lg md:text-xl font-semibold text-slate-500 mt-2 tracking-normal">by CTDO Group</span></h2>
-          <p class="mt-6 text-corporativo-textoMutado leading-relaxed text-lg">
-            Nuestro modelo propio de consolidación empresarial, con base tecnológica y transversal a todo el grupo. Llega directo a las empresas para ayudarles a ordenar su gestión, alinear a sus equipos y mejorar sus resultados.
-          </p>
-          <a href="#contacto" class="mt-8 inline-block bg-brand-ctdo hover:bg-blue-800 text-white font-semibold px-7 py-3.5 rounded-lg transition-colors">Quiero ACTIVA en mi empresa</a>
-        </div>
-        <ul class="relative grid sm:grid-cols-2 gap-4">
-          <li class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm"><p class="font-bold">Diagnóstico</p><p class="mt-1 text-sm text-corporativo-textoMutado">Dónde está hoy la empresa y qué la frena.</p></li>
-          <li class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm"><p class="font-bold">Plan de acción</p><p class="mt-1 text-sm text-corporativo-textoMutado">Prioridades claras para equipos y gerencia.</p></li>
-          <li class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm"><p class="font-bold">Acompañamiento</p><p class="mt-1 text-sm text-corporativo-textoMutado">Ejecución junto a sus equipos de trabajo.</p></li>
-          <li class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm"><p class="font-bold">Resultados</p><p class="mt-1 text-sm text-corporativo-textoMutado">Seguimiento con tecnología e indicadores.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ═══════════ MARCAS ═══════════ -->
-  <section id="marcas" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+  <section id="marcas" class="scroll-mt-20 bg-white py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <div class="max-w-3xl">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Nuestras marcas</p>
-          <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">Un portafolio, un mismo respaldo.</h2>
-          <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Cada marca conserva su nombre, su identidad y su personalidad. Todas comparten el respaldo de CTDO Group.</p>
-        </div>
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Nuestras marcas</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Cada marca con su identidad. Todas con el mismo respaldo.</h2>
       </div>
 
       <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -269,15 +247,17 @@ const hitos = [
           return (
             <Tag
               {...(m.url ? { href: m.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
-              class={`flex flex-col bg-white rounded-2xl border p-7 transition-all ${m.destacado ? 'border-brand-ctdo ring-1 ring-brand-ctdo/20' : 'border-slate-200'} ${m.url ? 'hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/5 hover:border-brand-ctdo' : ''}`}
+              class={`flex flex-col bg-white rounded-caja border p-7 transition-all ${m.destacado ? 'border-brand-ctdo ring-1 ring-brand-ctdo/20' : 'border-slate-200'} ${m.url ? 'hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5' : ''}`}
             >
-              <p class="text-[11px] font-bold uppercase tracking-widest text-brand-ctdo">{m.area}</p>
-              <p class="mt-3 text-2xl font-extrabold tracking-tight">{m.nombre}</p>
-              <p class="text-xs font-medium text-slate-500">by CTDO Group</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[.14em]" style={`color:${m.linea === 'T' ? '#B45F06' : '#0066CC'}`}>{m.etiqueta}</p>
+              <div class="mt-4 h-12 flex items-center">
+                {m.logo
+                  ? <img src={m.logo} alt={m.nombre} loading="lazy" class="max-h-12 w-auto max-w-[180px] object-contain" />
+                  : <p class="font-display font-extrabold text-2xl tracking-tight">{m.nombre}</p>}
+              </div>
+              <p class="text-[11px] text-slate-500">Una marca de CTDO Group</p>
               <p class="mt-4 text-sm text-corporativo-textoMutado leading-relaxed flex-grow">{m.texto}</p>
-              {m.url
-                ? <p class="mt-6 text-sm font-semibold text-brand-ctdo">{m.dominio} ↗</p>
-                : <p class="mt-6 text-sm font-semibold text-slate-400">{m.destacado ? 'Prioridad 2027' : 'Más información pronto'}</p>}
+              {m.url && <p class="mt-6 text-sm font-semibold text-brand-ctdo">{m.dominio} ↗</p>}
             </Tag>
           );
         })}
@@ -286,63 +266,84 @@ const hitos = [
   </section>
 
   <!-- ═══════════ ALIADOS ═══════════ -->
-  <section id="aliados" class="scroll-mt-20 bg-white py-20 md:py-28">
+  <section id="aliados" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-12 items-start">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Ecosistema de aliados</p>
-        <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">Más capacidades para nuestros clientes.</h2>
-        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Trabajamos en co-branding con empresas independientes que complementan nuestra oferta. Cada aliado conserva su marca y su identidad.</p>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Aliados</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Más capacidades para su empresa.</h2>
+        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Trabajamos en co-branding con empresas independientes que complementan nuestra oferta.</p>
       </div>
       <div class="lg:col-span-2 grid sm:grid-cols-2 gap-5">
-        <a href="https://www.koralseguros.com" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-200 p-8 hover:border-brand-ctdo hover:shadow-xl hover:shadow-blue-900/5 transition-all">
-          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Aliado</p>
-          <p class="mt-3 text-2xl font-extrabold">Koral Seguros</p>
-          <p class="mt-3 text-sm text-corporativo-textoMutado leading-relaxed">Seguros y gestión del riesgo para personas, empresas y patrimonios.</p>
-          <p class="mt-6 text-sm font-semibold text-brand-ctdo">koralseguros.com ↗</p>
-        </a>
-        <a href="https://rediqsba.com" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-200 p-8 hover:border-brand-ctdo hover:shadow-xl hover:shadow-blue-900/5 transition-all">
-          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Aliado</p>
-          <p class="mt-3 text-2xl font-extrabold">RED IQ</p>
-          <p class="mt-3 text-sm text-corporativo-textoMutado leading-relaxed">Analítica de datos y tableros de control en tiempo real para la toma de decisiones.</p>
-          <p class="mt-6 text-sm font-semibold text-brand-ctdo">rediqsba.com ↗</p>
-        </a>
+        {aliados.map((a) => {
+          const Tag = a.url ? 'a' : 'div';
+          return (
+            <Tag
+              {...(a.url ? { href: a.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
+              class={`bg-white rounded-caja border border-slate-200 p-8 ${a.url ? 'hover:shadow-xl hover:shadow-slate-900/5 transition-shadow' : ''}`}
+            >
+              <div class="min-h-12 flex items-center">
+                {a.logo
+                  ? <img src={a.logo} alt={a.nombre} loading="lazy" class="max-h-12 w-auto max-w-[200px] object-contain" />
+                  : <p class="font-display font-extrabold text-2xl">{a.nombre}</p>}
+              </div>
+              <p class="mt-4 text-sm text-corporativo-textoMutado leading-relaxed">{a.texto}</p>
+              {a.url && <p class="mt-6 text-sm font-semibold text-brand-ctdo">{a.dominio} ↗</p>}
+            </Tag>
+          );
+        })}
       </div>
     </div>
   </section>
 
   <!-- ═══════════ LIDERAZGO ═══════════ -->
-  <section class="bg-corporativo-fondoAzul py-20 md:py-24 border-y border-blue-100">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Liderazgo</p>
-      <blockquote class="mt-6 text-2xl md:text-3xl font-bold leading-snug tracking-tight">
-        “Las empresas mejoran sus resultados financieros cuando su gente y su organización caminan en la misma dirección.”
-      </blockquote>
-      <p class="mt-8 font-bold">Rafael Solarte</p>
-      <p class="text-sm text-corporativo-textoMutado">Gerente y fundador de CTDO Group</p>
-      <a href="https://www.rafasolarte.com" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-sm font-semibold text-brand-ctdo hover:underline">rafasolarte.com ↗</a>
+  <section class="bg-white py-20 md:py-24">
+    <div class={`max-w-5xl mx-auto px-6 ${fotoGerente ? 'grid md:grid-cols-[220px_1fr] gap-10 items-center' : 'text-center'}`}>
+      {fotoGerente && (
+        <img src={fotoGerente} alt="Rafael Solarte, Gerente General de CTDO Group" loading="lazy" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
+      )}
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Cómo trabajamos</p>
+        <blockquote class="mt-5 font-display font-bold text-2xl md:text-3xl leading-snug tracking-tight">
+          “Identificamos la restricción que frena su empresa y la convertimos en un plan con metas medibles.”
+        </blockquote>
+        <p class="mt-8 font-semibold">Rafael Solarte</p>
+        <p class="text-sm text-corporativo-textoMutado">Gerente General · CTDO Group S.A.S.</p>
+        <a href="https://www.rafasolarte.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-brand-ctdo hover:underline">rafasolarte.com ↗</a>
+      </div>
     </div>
   </section>
 
   <!-- ═══════════ CONTACTO ═══════════ -->
-  <section id="contacto" class="scroll-mt-20 bg-white py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14">
+  <section id="contacto" class="scroll-mt-20 relative overflow-hidden bg-corporativo-fondoAzul py-20 md:py-28 border-t border-blue-100">
+    <svg class="absolute -left-40 -bottom-56 w-[560px] h-[560px] pointer-events-none" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+      <circle cx="280" cy="280" r="270" stroke="#0066CC" stroke-opacity=".15" />
+      <circle cx="280" cy="280" r="200" stroke="#0066CC" stroke-opacity=".15" />
+      <circle cx="400" cy="140" r="22" fill="#4EA3FF" />
+    </svg>
+    <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-ctdo">Contacto</p>
-        <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">Hablemos de los retos de su empresa.</h2>
-        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Cuéntenos qué necesita y lo conectamos con el área y la marca adecuadas del grupo.</p>
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Contacto</p>
+        <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+        <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Hablemos de los resultados de su empresa.</h2>
+        <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Cuéntenos qué necesita y lo conectamos con la línea adecuada del grupo.</p>
         <dl class="mt-10 space-y-5">
           <div>
-            <dt class="text-xs font-bold uppercase tracking-widest text-slate-400">Correo</dt>
-            <dd class="mt-1"><a href="mailto:gerencia@colombiatodo.com" class="font-semibold text-brand-ctdo hover:underline">gerencia@colombiatodo.com</a></dd>
+            <dt class="text-xs font-semibold uppercase tracking-[.16em] text-slate-500">Correo</dt>
+            <dd class="mt-1"><a href="mailto:info@ctdogroup.com" class="font-semibold text-brand-ctdo hover:underline">info@ctdogroup.com</a></dd>
           </div>
           <div>
-            <dt class="text-xs font-bold uppercase tracking-widest text-slate-400">Sede</dt>
-            <dd class="mt-1 font-semibold">Cali, Valle del Cauca, Colombia</dd>
+            <dt class="text-xs font-semibold uppercase tracking-[.16em] text-slate-500">Teléfono comercial</dt>
+            <dd class="mt-1"><a href="tel:+573053440115" class="font-semibold text-brand-ctdo hover:underline">+57 305 344 0115</a></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[.16em] text-slate-500">Ciudad</dt>
+            <dd class="mt-1 font-semibold">Cali, Colombia</dd>
           </div>
         </dl>
       </div>
 
-      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="empresa-web" class="bg-corporativo-fondoGris border border-slate-200 rounded-2xl p-8 md:p-10 space-y-4">
+      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="empresa-web" class="bg-white border border-slate-200 rounded-caja shadow-xl shadow-slate-900/5 p-8 md:p-10 space-y-4">
         <input type="hidden" name="form-name" value="contacto" />
         <p class="hidden"><label>No llenar: <input name="empresa-web" /></label></p>
         <div class="grid sm:grid-cols-2 gap-4">
@@ -359,19 +360,16 @@ const hitos = [
             <input type="tel" name="telefono" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ctdo" />
           </label>
         </div>
-        <label class="block text-sm font-medium">Área de interés
-          <select name="area" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ctdo">
-            <option>Consolidación y Sostenibilidad Empresarial</option>
-            <option>Comercio Nacional e Internacional</option>
-            <option>Servicios Industriales (Power Solutions)</option>
-            <option>Alianzas y nuevas oportunidades</option>
+        <label class="block text-sm font-medium">Línea de interés
+          <select name="linea" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ctdo">
+            {lineas.map((l) => <option>{l.titulo}</option>)}
             <option>Otro</option>
           </select>
         </label>
         <label class="block text-sm font-medium">¿Cómo podemos ayudarle?
           <textarea name="mensaje" rows="4" required class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ctdo"></textarea>
         </label>
-        <button type="submit" class="w-full bg-brand-ctdo hover:bg-blue-800 text-white font-semibold py-3.5 rounded-lg transition-colors">Enviar mensaje</button>
+        <button type="submit" class="w-full bg-brand-ctdo hover:bg-brand-ctdoOscuro text-white font-semibold py-3.5 rounded-lg transition-colors">Enviar mensaje</button>
       </form>
     </div>
   </section>

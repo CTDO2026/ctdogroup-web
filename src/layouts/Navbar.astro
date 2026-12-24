@@ -1,7 +1,7 @@
 ---
 const links = [
   { href: '/#grupo', label: 'El grupo' },
-  { href: '/#areas', label: 'Áreas de negocio' },
+  { href: '/#lineas', label: 'Líneas de negocio' },
   { href: '/#marcas', label: 'Marcas' },
   { href: '/#aliados', label: 'Aliados' },
 ];
@@ -9,23 +9,23 @@ const links = [
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
   <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
     <a href="/" class="flex items-center" aria-label="CTDO Group, inicio">
-      <img src="/logo-ctdo-group.png" alt="CTDO Group" class="h-7 md:h-8 w-auto" width="166" height="32" />
+      <img src="/marca/logo-ctdo-group.svg" alt="CTDO Group" class="h-7 md:h-8 w-auto" width="186" height="32" />
     </a>
 
     <nav class="hidden md:flex items-center gap-8">
       {links.map((l) => (
         <a href={l.href} class="text-sm font-medium text-corporativo-textoMutado hover:text-brand-ctdo transition-colors">{l.label}</a>
       ))}
-      <a href="/#contacto" class="bg-brand-ctdo hover:bg-blue-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-sm">Hablemos</a>
+      <a href="/#contacto" class="bg-brand-ctdo hover:bg-brand-ctdoOscuro text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">Hablemos</a>
     </nav>
 
     <details class="md:hidden relative">
-      <summary class="list-none cursor-pointer p-2 rounded-lg border border-slate-200 text-corporativo-textoOscuro" aria-label="Abrir menú">
+      <summary class="list-none cursor-pointer p-2 rounded-lg border border-slate-200" aria-label="Abrir menú">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
-      <div class="absolute right-0 mt-3 w-60 bg-white border border-slate-200 rounded-xl shadow-xl p-3 flex flex-col">
+      <div class="absolute right-0 mt-3 w-60 bg-white border border-slate-200 rounded-caja shadow-xl p-3 flex flex-col">
         {links.map((l) => (
-          <a href={l.href} class="px-3 py-2 rounded-lg text-sm font-medium text-corporativo-textoOscuro hover:bg-corporativo-fondoAzul">{l.label}</a>
+          <a href={l.href} class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-corporativo-fondoAzul">{l.label}</a>
         ))}
         <a href="/#contacto" class="mt-2 text-center bg-brand-ctdo text-white text-sm font-semibold px-4 py-2.5 rounded-lg">Hablemos</a>
       </div>
