@@ -26,6 +26,8 @@ export function listarImagenes(carpeta) {
     .sort((a, b) => a.localeCompare(b, 'es'))
     .map((f) => ({
       src: `/img/${carpeta}/${f}`,
+      // "01-cargill.png" -> "cargill"
+      id: path.basename(f, path.extname(f)).replace(/^\d+[-_ ]*/, ''),
       // "01-camara-de-comercio-de-cali.png" -> "Camara de comercio de cali"
       nombre: path
         .basename(f, path.extname(f))

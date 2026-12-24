@@ -54,7 +54,25 @@ const aliados = [
   { id: 'red-de-aliados', nombre: 'Red de aliados estratégicos', texto: 'Empresas independientes que complementan nuestra oferta. Cada aliado conserva su marca y su identidad.' },
 ].map((a) => ({ ...a, logo: buscarImagen('aliados', a.id) }));
 
-const clientes = listarImagenes('clientes');
+// Nombres con tildes para el texto alternativo de los logos de clientes.
+// Si un logo no está aquí, se usa el nombre del archivo.
+const nombresClientes = {
+  'camara-de-comercio-de-cali': 'Cámara de Comercio de Cali',
+  'camara-de-comercio-de-buga': 'Cámara de Comercio de Buga',
+  'combarranquilla': 'Combarranquilla, Caja de Compensación Familiar',
+  'cargill': 'Cargill',
+};
+const clientes = listarImagenes('clientes').map((c) => ({ ...c, nombre: nombresClientes[c.id] ?? c.nombre }));
+
+// Equipo: la foto va en public/img/equipo/<id>.jpg. Sin foto, la persona no aparece.
+// Rafael Solarte aparece aparte, en la sección de liderazgo.
+// Agregue el cargo de cada persona en "cargo" cuando lo tenga definido.
+const equipo = [
+  { id: 'vivian-rodriguez', nombre: 'Vivian Rodríguez', cargo: '' },
+  { id: 'juan-alejandro-solarte', nombre: 'Juan Alejandro Solarte', cargo: '' },
+  { id: 'paola-zapata', nombre: 'Paola Zapata', cargo: '' },
+  { id: 'sebastian-toro', nombre: 'Sebastián Toro', cargo: '' },
+].map((p) => ({ ...p, foto: buscarImagen('equipo', p.id) })).filter((p) => p.foto);
 const fotoInicio = buscarImagen('fotos', 'inicio');
 const fotoEquipo = buscarImagen('fotos', 'equipo');
 const fotoGerente = buscarImagen('fotos', 'rafael-solarte');
@@ -300,7 +318,7 @@ const hitos = [
   <section class="bg-white py-20 md:py-24">
     <div class={`max-w-5xl mx-auto px-6 ${fotoGerente ? 'grid md:grid-cols-[220px_1fr] gap-10 items-center' : 'text-center'}`}>
       {fotoGerente && (
-        <img src={fotoGerente} alt="Rafael Solarte, Gerente General de CTDO Group" loading="lazy" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
+        <img src={fotoGerente} alt="Rafael Solarte, Gerente General de CTDO Group" width="640" height="640" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
       )}
       <div>
         <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Cómo trabajamos</p>
@@ -313,6 +331,30 @@ const hitos = [
       </div>
     </div>
   </section>
+
+  <!-- ═══════════ EQUIPO (solo aparece si hay fotos en public/img/equipo) ═══════════ -->
+  {equipo.length > 0 && (
+    <section id="equipo" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Nuestro equipo</p>
+          <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
+          <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Las personas que acompañan a su empresa.</h2>
+        </div>
+        <ul class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {equipo.map((p) => (
+            <li class="bg-white rounded-caja border border-slate-200 overflow-hidden">
+              <img src={p.foto} alt={p.nombre} loading="lazy" width="640" height="640" class="w-full aspect-square object-cover" />
+              <div class="p-4">
+                <p class="font-display font-bold leading-snug">{p.nombre}</p>
+                {p.cargo && <p class="mt-1 text-sm text-corporativo-textoMutado">{p.cargo}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <!-- ═══════════ CONTACTO ═══════════ -->
   <section id="contacto" class="scroll-mt-20 relative overflow-hidden bg-corporativo-fondoAzul py-20 md:py-28 border-t border-blue-100">
