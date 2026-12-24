@@ -186,7 +186,7 @@ const hitos = [
   )}
 
   <!-- ═══════════ EL GRUPO ═══════════ -->
-  <section id="grupo" class="scroll-mt-20 bg-white py-20 md:py-28">
+  <section id="grupo" class="scroll-mt-20 bg-white py-16 md:py-20">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
@@ -218,7 +218,7 @@ const hitos = [
       </div>
 
       <!-- Nuestra historia: los primeros hitos en fila y 2026 en una tarjeta ancha -->
-      <div class="mt-20">
+      <div class="mt-14">
         <p class="text-xs font-semibold uppercase tracking-[.16em] text-brand-ctdo">Nuestra historia</p>
         <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
         <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -250,7 +250,7 @@ const hitos = [
   </section>
 
   <!-- ═══════════ LÍNEAS DE NEGOCIO ═══════════ -->
-  <section id="lineas" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+  <section id="lineas" class="scroll-mt-20 bg-corporativo-fondoGris py-16 md:py-20 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-6">
       <div class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Líneas de negocio</p>
@@ -259,7 +259,7 @@ const hitos = [
         <p class="mt-5 text-corporativo-textoMutado leading-relaxed">Cada línea acompaña a la empresa en un frente distinto, desde la estrategia hasta la operación.</p>
       </div>
 
-      <div class="mt-14 grid md:grid-cols-2 gap-6">
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
         {lineas.map((l) => (
           <article class="bg-white rounded-caja border border-slate-200 p-8 hover:shadow-xl hover:shadow-slate-900/5 transition-shadow" style={`border-top: 4px solid ${l.color}`}>
             <div class="flex items-start gap-5">
@@ -281,7 +281,7 @@ const hitos = [
   </section>
 
   <!-- ═══════════ MARCAS ═══════════ -->
-  <section id="marcas" class="scroll-mt-20 bg-white py-20 md:py-28">
+  <section id="marcas" class="scroll-mt-20 bg-white py-16 md:py-20">
     <div class="max-w-7xl mx-auto px-6">
       <div class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Nuestras marcas</p>
@@ -289,7 +289,7 @@ const hitos = [
         <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Cada marca con su identidad. Todas con el mismo respaldo.</h2>
       </div>
 
-      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {marcas.map((m) => {
           const Tag = m.url ? 'a' : 'div';
           return (
@@ -314,7 +314,7 @@ const hitos = [
   </section>
 
   <!-- ═══════════ ALIADOS ═══════════ -->
-  <section id="aliados" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+  <section id="aliados" class="scroll-mt-20 bg-corporativo-fondoGris py-16 md:py-20 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-12 items-start">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Aliados</p>
@@ -345,7 +345,7 @@ const hitos = [
   </section>
 
   <!-- ═══════════ LIDERAZGO ═══════════ -->
-  <section class="bg-white py-20 md:py-24">
+  <section class="bg-white py-14 md:py-16">
     <div class={`max-w-5xl mx-auto px-6 ${fotoGerente ? 'grid md:grid-cols-[220px_1fr] gap-10 items-center' : 'text-center'}`}>
       {fotoGerente && (
         <img src={fotoGerente} alt="Rafael Solarte, Director General de CTDO Group" width="640" height="640" class="w-[220px] aspect-square object-cover rounded-caja mx-auto" />
@@ -364,20 +364,20 @@ const hitos = [
 
   <!-- ═══════════ EQUIPO (solo aparece si hay fotos en public/img/equipo) ═══════════ -->
   {equipo.length > 0 && (
-    <section id="equipo" class="scroll-mt-20 bg-corporativo-fondoGris py-20 md:py-28 border-y border-slate-200">
+    <section id="equipo" class="scroll-mt-20 bg-corporativo-fondoGris py-16 md:py-20 border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-[.18em] text-brand-ctdo">Nuestro equipo</p>
           <span class="block mt-3 w-12 h-1 rounded bg-brand-ctdo"></span>
           <h2 class="mt-5 font-display font-extrabold text-3xl md:text-4xl tracking-tight">Las personas que acompañan a su empresa.</h2>
         </div>
-        <ul class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <ul class="mt-10 grid md:grid-cols-2 gap-5">
           {equipo.map((p) => (
-            <li class="bg-white rounded-caja border border-slate-200 overflow-hidden">
-              <img src={p.foto} alt={p.nombre} loading="lazy" width="640" height="640" class="w-full aspect-square object-cover" />
-              <div class="p-4">
-                <p class="font-display font-bold leading-snug">{p.nombre}</p>
-                {p.cargo && <p class="mt-1 text-sm text-corporativo-textoMutado">{p.cargo}</p>}
+            <li class="bg-white rounded-caja border border-slate-200 p-4 flex items-center gap-5">
+              <img src={p.foto} alt={p.nombre} loading="lazy" width="640" height="640" class="w-24 h-24 md:w-28 md:h-28 flex-none object-cover rounded-lg" />
+              <div>
+                <p class="font-display font-bold text-lg leading-snug">{p.nombre}</p>
+                {p.cargo && <p class="mt-1 text-sm text-corporativo-textoMutado leading-snug">{p.cargo}</p>}
               </div>
             </li>
           ))}
@@ -387,7 +387,7 @@ const hitos = [
   )}
 
   <!-- ═══════════ CONTACTO ═══════════ -->
-  <section id="contacto" class="scroll-mt-20 relative overflow-hidden bg-corporativo-fondoAzul py-20 md:py-28 border-t border-blue-100">
+  <section id="contacto" class="scroll-mt-20 relative overflow-hidden bg-corporativo-fondoAzul py-16 md:py-20 border-t border-blue-100">
     <svg class="hidden md:block absolute -left-40 -bottom-56 w-[560px] h-[560px] pointer-events-none" viewBox="0 0 560 560" fill="none" aria-hidden="true">
       <circle cx="280" cy="280" r="270" stroke="#0066CC" stroke-opacity=".15" />
       <circle cx="280" cy="280" r="200" stroke="#0066CC" stroke-opacity=".15" />
